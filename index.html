@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="KARTHALA ENERGY — Votre expert en énergie solaire et renouvelable aux Comores. 13 ans d'expertise, études, installations et maintenance photovoltaïque." />
+<meta name="theme-color" content="#1B3A2F" />
+<title>KARTHALA ENERGY — L'énergie du soleil comorien</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    /* Palette issue du logo */
+    --karthala-deep: #1B3A2F;       /* vert volcan profond */
+    --karthala-leaf: #2F6B3E;       /* feuille */
+    --karthala-sun: #F5C518;        /* soleil jaune */
+    --karthala-ember: #E67E22;      /* orange rayon */
+    --karthala-flame: #C0392B;      /* rouge drapeau */
+
+    --ink:    #14251E;
+    --ink-2:  #3F5249;
+    --ink-3:  #6B7A72;
+    --cream:  #FAF6EE;
+    --sand:   #F1E9D6;
+    --line:   rgba(27, 58, 47, 0.12);
+    --line-strong: rgba(27, 58, 47, 0.25);
+
+    --radius-s: 10px;
+    --radius:   18px;
+    --radius-l: 28px;
+
+    --maxw: 1240px;
+    --pad:  clamp(20px, 5vw, 48px);
+
+    --t-fast: 220ms cubic-bezier(.2,.7,.3,1);
+    --t-med:  420ms cubic-bezier(.2,.7,.3,1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-weight: 400;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--karthala-deep);
+  }
+
+  .container { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
+
+  /* ============ NAVIGATION ============ */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 14px 0;
+    transition: background var(--t-med), backdrop-filter var(--t-med), box-shadow var(--t-med), padding var(--t-med);
+  }
+  .nav.scrolled {
+    background: rgba(250, 246, 238, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 var(--line);
+    padding: 10px 0;
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px;
+  }
+  .nav-logo {
+    display: flex; align-items: center;
+    height: 44px;
+  }
+  .nav-logo img { height: 100%; width: auto; }
+  .nav-links {
+    display: flex; gap: 32px;
+    font-size: 14px; font-weight: 500;
+    color: var(--ink-2);
+  }
+  .nav-links a {
+    position: relative;
+    padding: 6px 0;
+    transition: color var(--t-fast);
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; left: 0; bottom: 0;
+    width: 0; height: 2px;
+    background: var(--karthala-sun);
+    transition: width var(--t-fast);
+  }
+  .nav-links a:hover { color: var(--karthala-deep); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--karthala-deep); color: var(--cream);
+    padding: 11px 20px; border-radius: 999px;
+    font-size: 14px; font-weight: 600;
+    transition: transform var(--t-fast), background var(--t-fast);
+  }
+  .nav-cta:hover { background: var(--karthala-leaf); transform: translateY(-1px); }
+  .nav-cta svg { width: 14px; height: 14px; transition: transform var(--t-fast); }
+  .nav-cta:hover svg { transform: translateX(3px); }
+
+  .nav-burger { display: none; flex-direction: column; gap: 5px; padding: 10px; }
+  .nav-burger span { width: 22px; height: 2px; background: var(--karthala-deep); transition: all var(--t-fast); }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 140px 0 80px;
+    display: flex; align-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 900px 600px at 80% 20%, rgba(245, 197, 24, 0.18), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 10% 80%, rgba(47, 107, 62, 0.10), transparent 60%),
+      linear-gradient(180deg, var(--cream) 0%, var(--sand) 100%);
+  }
+  /* Soleil décoratif SVG */
+  .hero-sun {
+    position: absolute;
+    top: -10%; right: -8%;
+    width: 560px; height: 560px;
+    opacity: 0.45;
+    pointer-events: none;
+    animation: spin 90s linear infinite;
+    z-index: 1;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hero-grid {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 16px;
+    background: rgba(27, 58, 47, 0.06);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 13px; font-weight: 600;
+    color: var(--karthala-deep);
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--karthala-sun);
+    box-shadow: 0 0 0 4px rgba(245, 197, 24, 0.25);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(245, 197, 24, 0.25); }
+    50%      { box-shadow: 0 0 0 8px rgba(245, 197, 24, 0.0); }
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 6.5vw, 88px);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin-bottom: 28px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--karthala-ember);
+    position: relative;
+    white-space: nowrap;
+  }
+  .hero h1 em::after {
+    content: '';
+    position: absolute; left: 0; right: 0; bottom: -4px;
+    height: 10px;
+    background: var(--karthala-sun);
+    opacity: 0.35;
+    border-radius: 10px;
+    z-index: -1;
+  }
+  .hero-lead {
+    font-size: clamp(16px, 1.5vw, 19px);
+    color: var(--ink-2);
+    max-width: 520px;
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+  .hero-cta {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 26px;
+    border-radius: 999px;
+    font-size: 15px; font-weight: 600;
+    transition: transform var(--t-fast), box-shadow var(--t-fast), background var(--t-fast);
+  }
+  .btn-primary {
+    background: var(--karthala-deep);
+    color: var(--cream);
+    box-shadow: 0 10px 30px -10px rgba(27, 58, 47, 0.5);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px -10px rgba(27, 58, 47, 0.6);
+    background: var(--karthala-leaf);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--karthala-deep);
+    border: 1.5px solid var(--karthala-deep);
+  }
+  .btn-ghost:hover {
+    background: var(--karthala-deep);
+    color: var(--cream);
+  }
+  .btn svg { width: 16px; height: 16px; }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 520px;
+  }
+  .hero-stats .stat strong {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 500;
+    color: var(--karthala-deep);
+    display: block;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .hero-stats .stat span {
+    font-size: 13px;
+    color: var(--ink-3);
+    font-weight: 500;
+    margin-top: 6px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Hero visuel : panneau solaire stylisé */
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    width: 100%;
+    max-width: 460px;
+    margin-left: auto;
+    z-index: 2;
+  }
+  .hero-card {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: linear-gradient(160deg, #2a5fa8 0%, #0f2850 60%, #081a38 100%);
+    box-shadow: 0 40px 80px -30px rgba(27, 58, 47, 0.45);
+  }
+  /* Ciel au fond */
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 45%;
+    background:
+      radial-gradient(circle at 70% 40%, rgba(245, 197, 24, 0.55), transparent 45%),
+      linear-gradient(180deg, #4a7dbf 0%, #2a5fa8 100%);
+  }
+  /* Soleil éclatant dans le ciel */
+  .hero-card::after {
+    content: '';
+    position: absolute;
+    top: 8%; right: 12%;
+    width: 70px; height: 70px;
+    background: radial-gradient(circle, #FFD84D 0%, #F5C518 40%, rgba(245, 197, 24, 0.4) 70%, transparent 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 60px rgba(245, 197, 24, 0.8);
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+
+  /* Panneau solaire SVG wrapper */
+  .solar-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: -26px; left: -26px;
+    background: var(--cream);
+    padding: 18px 22px;
+    border-radius: var(--radius);
+    box-shadow: 0 20px 40px -15px rgba(27, 58, 47, 0.3);
+    display: flex; align-items: center; gap: 14px;
+    border: 1px solid var(--line);
+    z-index: 3;
+  }
+  .hero-badge-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--karthala-sun), var(--karthala-ember));
+    display: grid; place-items: center;
+    color: white;
+    flex-shrink: 0;
+  }
+  .hero-badge-text strong { display: block; font-family: 'Fraunces', serif; font-size: 17px; color: var(--karthala-deep); line-height: 1.1; }
+  .hero-badge-text span  { font-size: 12px; color: var(--ink-3); }
+
+  /* Badge chiffre en haut à droite */
+  .hero-badge-top {
+    position: absolute;
+    top: -18px; right: -18px;
+    background: var(--karthala-sun);
+    color: var(--karthala-deep);
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    box-shadow: 0 14px 30px -10px rgba(245, 197, 24, 0.5);
+    z-index: 3;
+    text-align: center;
+  }
+  .hero-badge-top strong {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .hero-badge-top span {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+    display: block;
+  }
+
+  /* Drapeau discret en coin */
+  .hero-flag {
+    position: absolute; top: 20px; left: 20px;
+    display: flex; gap: 3px;
+    z-index: 3;
+  }
+  .hero-flag span {
+    width: 4px; height: 24px; border-radius: 2px;
+  }
+  .hero-flag span:nth-child(1) { background: #3E7F3A; }
+  .hero-flag span:nth-child(2) { background: #F5C518; }
+  .hero-flag span:nth-child(3) { background: #FFFFFF; }
+  .hero-flag span:nth-child(4) { background: #C0392B; }
+
+  /* ============ MARQUEE Références ============ */
+  .marquee {
+    padding: 32px 0;
+    background: var(--karthala-deep);
+    overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .marquee-label {
+    color: var(--karthala-sun);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .marquee-track {
+    display: flex; gap: 60px;
+    white-space: nowrap;
+    animation: marquee 30s linear infinite;
+  }
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-weight: 500;
+    color: rgba(250, 246, 238, 0.85);
+    display: flex; align-items: center; gap: 60px;
+    flex-shrink: 0;
+  }
+  .marquee-item::after {
+    content: '✦';
+    color: var(--karthala-sun);
+    font-size: 16px;
+  }
+
+  /* ============ PHOTO BANNER ============ */
+  .photo-banner {
+    position: relative;
+    height: clamp(280px, 40vw, 480px);
+    overflow: hidden;
+  }
+  .photo-banner img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .photo-banner-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(27, 58, 47, 0.85) 0%, rgba(27, 58, 47, 0.3) 60%, transparent 100%);
+    display: flex; align-items: center;
+    padding: 0 var(--pad);
+  }
+  .photo-banner-overlay blockquote {
+    max-width: 620px;
+    color: var(--cream);
+    font-family: 'Fraunces', serif;
+    font-size: clamp(22px, 3vw, 36px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.3;
+    position: relative;
+    padding-left: 20px;
+    margin-left: clamp(0px, 8vw, 80px);
+  }
+  .quote-mark {
+    position: absolute;
+    top: -30px; left: -10px;
+    font-size: 120px;
+    color: var(--karthala-sun);
+    line-height: 1;
+    opacity: 0.6;
+    font-family: 'Fraunces', serif;
+  }
+
+  /* ============ SECTIONS ============ */
+  section { padding: clamp(70px, 10vw, 130px) 0; position: relative; }
+
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 600;
+    color: var(--karthala-ember);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 20px;
+  }
+  .section-eyebrow::before {
+    content: ''; width: 28px; height: 2px;
+    background: var(--karthala-ember);
+  }
+  .section-title {
+    font-size: clamp(32px, 4.5vw, 54px);
+    font-weight: 500;
+    max-width: 900px;
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--karthala-ember); font-weight: 400; }
+  .section-lead {
+    font-size: clamp(16px, 1.4vw, 18px);
+    color: var(--ink-2);
+    max-width: 700px;
+    margin-bottom: 60px;
+  }
+
+  /* ============ HISTOIRE / À PROPOS ============ */
+  .histoire { background: var(--cream); }
+  .histoire-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .histoire-visual { position: relative; }
+  .histoire-photo-wrap {
+    position: relative;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    box-shadow: 0 40px 80px -30px rgba(27, 58, 47, 0.35);
+  }
+  .histoire-photo {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 1.2s cubic-bezier(.2,.7,.3,1);
+  }
+  .histoire-photo-wrap:hover .histoire-photo { transform: scale(1.04); }
+
+  .histoire-num-badge {
+    position: absolute;
+    left: -24px; bottom: -24px;
+    background: var(--karthala-sun);
+    color: var(--karthala-deep);
+    padding: 26px 30px;
+    border-radius: var(--radius);
+    box-shadow: 0 20px 40px -15px rgba(245, 197, 24, 0.5);
+    max-width: 260px;
+  }
+  .histoire-num {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(64px, 8vw, 88px);
+    font-weight: 500;
+    line-height: 0.85;
+    color: var(--karthala-deep);
+    letter-spacing: -0.04em;
+    margin-bottom: 8px;
+  }
+  .histoire-num sup {
+    font-size: 0.28em;
+    font-weight: 600;
+    color: var(--karthala-flame);
+    margin-left: 8px;
+    vertical-align: super;
+  }
+  .histoire-num-label {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    color: var(--karthala-deep);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .histoire-text p {
+    font-size: 17px;
+    color: var(--ink-2);
+    margin-bottom: 20px;
+    line-height: 1.7;
+  }
+  .histoire-text p strong { color: var(--karthala-deep); font-weight: 600; }
+
+  .piliers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 60px;
+    border: 1px solid var(--line);
+  }
+  .pilier {
+    background: var(--cream);
+    padding: 32px 26px;
+    transition: background var(--t-fast);
+  }
+  .pilier:hover { background: var(--sand); }
+  .pilier-icon {
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    background: var(--karthala-deep);
+    color: var(--karthala-sun);
+    border-radius: 12px;
+    margin-bottom: 18px;
+  }
+  .pilier-icon svg { width: 20px; height: 20px; }
+  .pilier h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: var(--karthala-deep);
+  }
+  .pilier p { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+
+  /* ============ PACKS / OFFRES ============ */
+  .packs { background: linear-gradient(180deg, var(--sand) 0%, var(--cream) 100%); position: relative; }
+  .packs-header {
+    display: flex; justify-content: space-between; align-items: end;
+    gap: 40px; flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+  .packs-header .section-lead { margin-bottom: 0; }
+
+  .packs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .pack {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    transition: transform var(--t-med), box-shadow var(--t-med), border-color var(--t-med);
+    position: relative;
+    display: flex; flex-direction: column;
+  }
+  .pack:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 50px -20px rgba(27, 58, 47, 0.2);
+    border-color: var(--karthala-deep);
+  }
+  .pack-highlight {
+    background: var(--karthala-deep);
+    color: var(--cream);
+    border-color: var(--karthala-deep);
+  }
+  .pack-highlight h3, .pack-highlight .pack-price { color: var(--cream); }
+  .pack-highlight .pack-currency { color: var(--karthala-sun); }
+  .pack-highlight .pack-list li { color: rgba(250, 246, 238, 0.88); }
+  .pack-highlight .pack-list li::before { color: var(--karthala-sun); }
+  .pack-highlight .pack-specs { border-top-color: rgba(255,255,255,0.12); }
+  .pack-highlight .pack-specs div span { color: rgba(250, 246, 238, 0.6); }
+  .pack-highlight .pack-specs div strong { color: var(--cream); }
+
+  .pack-badge {
+    position: absolute;
+    top: -12px; right: 24px;
+    background: var(--karthala-sun);
+    color: var(--karthala-deep);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .pack-num {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--karthala-ember);
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-style: italic;
+  }
+  .pack-highlight .pack-num { color: var(--karthala-sun); }
+  .pack h3 {
+    font-size: 26px;
+    margin-bottom: 4px;
+  }
+  .pack-tagline {
+    font-size: 13px;
+    color: var(--ink-3);
+    margin-bottom: 22px;
+    font-style: italic;
+  }
+  .pack-highlight .pack-tagline { color: rgba(250, 246, 238, 0.6); }
+  .pack-price {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--karthala-deep);
+    display: flex; align-items: baseline; gap: 4px;
+    margin-bottom: 24px;
+    line-height: 1;
+  }
+  .pack-currency { font-size: 24px; color: var(--karthala-ember); }
+  .pack-list {
+    list-style: none;
+    margin-bottom: 28px;
+    flex: 1;
+  }
+  .pack-list li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .pack-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0; top: 0;
+    color: var(--karthala-ember);
+    font-weight: 700;
+  }
+  .pack-specs {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px;
+    margin-bottom: 22px;
+  }
+  .pack-specs div span {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+  }
+  .pack-specs div strong {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    color: var(--karthala-deep);
+    font-weight: 500;
+  }
+  .pack-cta {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--karthala-deep);
+    color: var(--karthala-deep);
+    font-size: 14px;
+    font-weight: 600;
+    transition: background var(--t-fast), color var(--t-fast);
+  }
+  .pack-cta:hover { background: var(--karthala-deep); color: var(--cream); }
+  .pack-highlight .pack-cta { border-color: var(--karthala-sun); color: var(--karthala-sun); }
+  .pack-highlight .pack-cta:hover { background: var(--karthala-sun); color: var(--karthala-deep); }
+  .pack-cta svg { width: 14px; height: 14px; }
+
+  /* ============ RÉFÉRENCES ============ */
+  .refs { background: var(--karthala-deep); color: var(--cream); overflow: hidden; }
+  .refs .section-eyebrow { color: var(--karthala-sun); }
+  .refs .section-title { color: var(--cream); }
+  .refs .section-title em { color: var(--karthala-sun); }
+  .refs .section-lead { color: rgba(250, 246, 238, 0.75); }
+
+  .refs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .ref {
+    background: var(--karthala-deep);
+    padding: 36px 28px;
+    min-height: 200px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: background var(--t-fast);
+    position: relative;
+    overflow: hidden;
+  }
+  .ref::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 40px; height: 3px;
+    background: var(--karthala-sun);
+    transition: width var(--t-med);
+  }
+  .ref:hover { background: #0f2a20; }
+  .ref:hover::before { width: 100%; }
+  .ref-icon {
+    width: 36px; height: 36px;
+    color: var(--karthala-sun);
+    margin-bottom: 40px;
+  }
+  .ref h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--cream);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .ref p { font-size: 13px; color: rgba(250, 246, 238, 0.65); line-height: 1.5; }
+
+  .ref-logo-wrap {
+    width: 70px; height: 70px;
+    background: white;
+    border-radius: 10px;
+    padding: 6px;
+    margin-bottom: 36px;
+    display: grid; place-items: center;
+    overflow: hidden;
+  }
+  .ref-logo-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .ref-with-logo .ref-icon { display: none; }
+
+  /* ============ FINANCEMENT ============ */
+  .finance-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .finance-options { display: flex; flex-direction: column; gap: 4px; }
+  .finance-option {
+    padding: 28px 4px;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    gap: 24px;
+    align-items: start;
+    cursor: pointer;
+    transition: padding var(--t-fast);
+  }
+  .finance-option:hover { padding-left: 16px; }
+  .finance-option:last-child { border-bottom: none; }
+  .finance-num {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--karthala-ember);
+    line-height: 1;
+  }
+  .finance-text h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    margin-bottom: 6px;
+    color: var(--karthala-deep);
+  }
+  .finance-text p {
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  .finance-tag {
+    font-size: 11px;
+    background: var(--karthala-sun);
+    color: var(--karthala-deep);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .finance-tag.coming { background: var(--sand); color: var(--ink-2); }
+
+  .finance-card {
+    background: linear-gradient(135deg, var(--karthala-deep) 0%, #0f2a20 100%);
+    color: var(--cream);
+    border-radius: var(--radius-l);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .finance-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 100%; aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(245, 197, 24, 0.2), transparent 60%);
+  }
+  .finance-card-icon {
+    width: 48px; height: 48px;
+    background: var(--karthala-sun);
+    color: var(--karthala-deep);
+    border-radius: 12px;
+    display: grid; place-items: center;
+    margin-bottom: 24px;
+    position: relative; z-index: 2;
+  }
+  .finance-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    color: var(--cream);
+    margin-bottom: 14px;
+    position: relative; z-index: 2;
+  }
+  .finance-card p {
+    color: rgba(250, 246, 238, 0.75);
+    font-size: 15px;
+    margin-bottom: 24px;
+    position: relative; z-index: 2;
+  }
+  .finance-card-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--karthala-sun);
+    font-weight: 600;
+    font-size: 14px;
+    position: relative; z-index: 2;
+    transition: gap var(--t-fast);
+  }
+  .finance-card-cta:hover { gap: 16px; }
+
+  /* ============ DEVIS / FORM ============ */
+  .devis { background: var(--sand); }
+  .devis-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .devis-intro .section-title { font-size: clamp(32px, 4vw, 48px); }
+  .devis-why {
+    margin-top: 40px;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .devis-why-item {
+    display: flex; gap: 16px; align-items: start;
+  }
+  .devis-why-item .check {
+    width: 28px; height: 28px; flex-shrink: 0;
+    background: var(--karthala-deep);
+    color: var(--karthala-sun);
+    border-radius: 50%;
+    display: grid; place-items: center;
+  }
+  .devis-why-item .check svg { width: 14px; height: 14px; }
+  .devis-why-item h5 {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    color: var(--karthala-deep);
+    margin-bottom: 2px;
+  }
+  .devis-why-item p { font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+
+  .form-card {
+    background: var(--cream);
+    border-radius: var(--radius-l);
+    padding: 40px;
+    box-shadow: 0 30px 60px -25px rgba(27, 58, 47, 0.2);
+    border: 1px solid var(--line);
+  }
+  .form-step {
+    font-size: 12px;
+    color: var(--karthala-ember);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .form-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    margin-bottom: 24px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .form-field { display: flex; flex-direction: column; gap: 6px; }
+  .form-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .form-field input, .form-field select, .form-field textarea {
+    font: inherit;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--cream);
+    color: var(--ink);
+    transition: border-color var(--t-fast), box-shadow var(--t-fast);
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+    outline: none;
+    border-color: var(--karthala-deep);
+    box-shadow: 0 0 0 3px rgba(27, 58, 47, 0.1);
+  }
+
+  .form-appliances {
+    margin: 24px 0;
+    padding: 20px;
+    background: var(--sand);
+    border-radius: var(--radius);
+  }
+  .form-appliances > label {
+    display: block;
+    font-size: 12px; font-weight: 600; color: var(--ink-2);
+    text-transform: uppercase; letter-spacing: 0.06em;
+    margin-bottom: 14px;
+  }
+  .appliance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .appliance {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 12px 8px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all var(--t-fast);
+    font-size: 12px;
+    text-align: center;
+  }
+  .appliance:hover { border-color: var(--karthala-deep); transform: translateY(-1px); }
+  .appliance.active { background: var(--karthala-deep); color: var(--cream); border-color: var(--karthala-deep); }
+  .appliance svg { width: 18px; height: 18px; }
+  .appliance span.count {
+    display: inline-block;
+    min-width: 20px;
+    padding: 1px 6px;
+    background: var(--karthala-sun);
+    color: var(--karthala-deep);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .appliance:not(.active) span.count { display: none; }
+
+  .btn-submit {
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+    padding: 16px;
+    font-size: 15px;
+  }
+  .form-note { font-size: 12px; color: var(--ink-3); text-align: center; margin-top: 12px; }
+
+  /* ============ CTA FINAL ============ */
+  .cta-final {
+    background: var(--cream);
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box {
+    background:
+      linear-gradient(135deg, rgba(10, 32, 24, 0.88) 0%, rgba(27, 58, 47, 0.82) 100%),
+      url('img/coucher-soleil.webp') center/cover;
+    border-radius: var(--radius-l);
+    padding: clamp(40px, 6vw, 80px);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: -30%; left: -10%;
+    width: 500px; aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(245, 197, 24, 0.15), transparent 60%);
+    animation: float 8s ease-in-out infinite;
+  }
+  .cta-box::after {
+    content: '';
+    position: absolute;
+    bottom: -30%; right: -10%;
+    width: 500px; aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(192, 57, 43, 0.12), transparent 60%);
+    animation: float 10s ease-in-out infinite reverse;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(0,0); }
+    50%      { transform: translate(20px,-20px); }
+  }
+  .cta-box h2 {
+    color: var(--cream);
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 500;
+    margin-bottom: 20px;
+    position: relative; z-index: 2;
+  }
+  .cta-box h2 em {
+    color: var(--karthala-sun);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .cta-box p {
+    color: rgba(250, 246, 238, 0.8);
+    font-size: 18px;
+    max-width: 560px;
+    margin: 0 auto 36px;
+    position: relative; z-index: 2;
+  }
+  .cta-box .btn {
+    position: relative; z-index: 2;
+    background: var(--karthala-sun);
+    color: var(--karthala-deep);
+  }
+  .cta-box .btn:hover { background: var(--cream); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: #0a1f17;
+    color: rgba(250, 246, 238, 0.8);
+    padding: 70px 0 30px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 50px;
+  }
+  .footer-brand img { height: 50px; width: auto; filter: brightness(0) invert(1); margin-bottom: 20px; }
+  .footer-brand p { font-size: 14px; line-height: 1.6; color: rgba(250, 246, 238, 0.6); max-width: 320px; }
+  .footer-col h5 {
+    font-family: 'Fraunces', serif;
+    color: var(--karthala-sun);
+    font-size: 15px;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; font-size: 14px; }
+  .footer-col a { color: rgba(250, 246, 238, 0.7); transition: color var(--t-fast); }
+  .footer-col a:hover { color: var(--karthala-sun); }
+  .footer-contact-item {
+    display: flex; gap: 10px; align-items: start;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: rgba(250, 246, 238, 0.7);
+  }
+  .footer-contact-item svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--karthala-sun); margin-top: 3px; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 25px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    font-size: 13px;
+    color: rgba(250, 246, 238, 0.5);
+  }
+  .footer-bottom .flag {
+    display: inline-flex; gap: 2px;
+    vertical-align: middle; margin-left: 6px;
+  }
+  .footer-bottom .flag span {
+    width: 3px; height: 14px; border-radius: 1px;
+  }
+  .footer-bottom .flag span:nth-child(1) { background: #3E7F3A; }
+  .footer-bottom .flag span:nth-child(2) { background: #F5C518; }
+  .footer-bottom .flag span:nth-child(3) { background: #FFFFFF; }
+  .footer-bottom .flag span:nth-child(4) { background: #C0392B; }
+
+  /* ============ WhatsApp floating ============ */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    width: 56px; height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    color: white;
+    box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+    z-index: 50;
+    transition: transform var(--t-fast);
+    animation: bounce-in 1s cubic-bezier(.2,.7,.3,1) 1.5s both;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); }
+  .whatsapp-float svg { width: 28px; height: 28px; }
+  @keyframes bounce-in {
+    0%   { transform: scale(0); }
+    60%  { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  /* ============ ANIMATIONS SCROLL ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 800ms cubic-bezier(.2,.7,.3,1), transform 800ms cubic-bezier(.2,.7,.3,1);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .nav-burger { display: flex; }
+    .nav.open .nav-links {
+      display: flex; flex-direction: column;
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--cream);
+      padding: 24px var(--pad);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 20px 40px -20px rgba(27, 58, 47, 0.2);
+      gap: 18px;
+    }
+    .nav.open .nav-cta {
+      display: inline-flex;
+      margin: 8px var(--pad) 24px;
+      justify-content: center;
+    }
+
+    .hero { min-height: auto; padding: 120px 0 60px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 80px; }
+    .hero-visual { max-width: 360px; margin: 0 auto; }
+    .hero-sun { width: 380px; height: 380px; opacity: 0.25; top: -5%; right: -20%; }
+
+    .histoire-grid { grid-template-columns: 1fr; gap: 50px; }
+    .piliers { grid-template-columns: 1fr 1fr; }
+
+    .packs-grid { grid-template-columns: 1fr 1fr; }
+    .packs-header { flex-direction: column; align-items: start; }
+
+    .refs-grid { grid-template-columns: 1fr 1fr; }
+
+    .finance-grid { grid-template-columns: 1fr; gap: 50px; }
+
+    .devis-grid { grid-template-columns: 1fr; gap: 40px; }
+
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .hero-stats .stat:last-child { grid-column: 1 / -1; }
+    .piliers { grid-template-columns: 1fr; }
+    .packs-grid { grid-template-columns: 1fr; }
+    .refs-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .appliance-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .form-card { padding: 28px 22px; }
+    .hero-badge { left: 50%; transform: translateX(-50%); bottom: -30px; white-space: nowrap; }
+    .hero-badge-top { right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="logo.png" alt="Karthala Energy" />
+    </a>
+    <div class="nav-links">
+      <a href="#histoire">Notre histoire</a>
+      <a href="#packs">Nos formules</a>
+      <a href="#references">Références</a>
+      <a href="#financement">Financement</a>
+    </div>
+    <a href="#devis" class="nav-cta">
+      Devis gratuit
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <!-- Soleil décoratif -->
+  <svg class="hero-sun" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke-width="2" stroke-linecap="round">
+      <circle cx="100" cy="100" r="40" stroke="#F5C518" stroke-width="1.5" fill="#F5C518" fill-opacity="0.15"/>
+      <!-- rayons -->
+      <g stroke="#F5C518">
+        <line x1="100" y1="20" x2="100" y2="40"/>
+        <line x1="100" y1="160" x2="100" y2="180"/>
+        <line x1="20" y1="100" x2="40" y2="100"/>
+        <line x1="160" y1="100" x2="180" y2="100"/>
+      </g>
+      <g stroke="#E67E22" transform="rotate(22.5 100 100)">
+        <line x1="100" y1="25" x2="100" y2="42"/>
+        <line x1="100" y1="158" x2="100" y2="175"/>
+        <line x1="25" y1="100" x2="42" y2="100"/>
+        <line x1="158" y1="100" x2="175" y2="100"/>
+      </g>
+      <g stroke="#C0392B" transform="rotate(45 100 100)">
+        <line x1="100" y1="20" x2="100" y2="40"/>
+        <line x1="100" y1="160" x2="100" y2="180"/>
+        <line x1="20" y1="100" x2="40" y2="100"/>
+        <line x1="160" y1="100" x2="180" y2="100"/>
+      </g>
+      <g stroke="#2F6B3E" transform="rotate(67.5 100 100)">
+        <line x1="100" y1="25" x2="100" y2="42"/>
+        <line x1="100" y1="158" x2="100" y2="175"/>
+        <line x1="25" y1="100" x2="42" y2="100"/>
+        <line x1="158" y1="100" x2="175" y2="100"/>
+      </g>
+    </g>
+  </svg>
+
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow">
+          <span class="dot"></span>
+          13 ans aux Comores · Installation sous 5 jours
+        </span>
+
+        <h1>
+          L'énergie du<br/>
+          <em>soleil comorien</em><br/>
+          à votre service.
+        </h1>
+
+        <p class="hero-lead">
+          Études, installations et maintenance photovoltaïque pour particuliers,
+          entreprises et institutions. Ne subissez plus les coupures SONELEC —
+          reprenez le contrôle de votre énergie.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#devis" class="btn btn-primary">
+            Demander un devis gratuit
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="tel:+269325 03 04" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+            Nous appeler
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>13<span style="font-size: 0.5em; color: var(--karthala-ember);">ans</span></strong>
+            <span>D'expertise locale</span>
+          </div>
+          <div class="stat">
+            <strong>5<span style="font-size: 0.5em; color: var(--karthala-ember);">j</span></strong>
+            <span>Après commande</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Suivi local</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-flag" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <!-- Photo réelle d'une installation aux Comores -->
+          <img src="img/hero.webp" alt="Installation solaire KARTHALA ENERGY avec vue sur l'océan Indien" class="hero-photo" loading="eager" />
+
+          <!-- Scène SVG de secours (gardée mais masquée si photo charge) -->
+          <svg class="solar-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="display:none">
+            <defs>
+              <linearGradient id="panelGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e4a8c"/>
+                <stop offset="50%" stop-color="#0f2850"/>
+                <stop offset="100%" stop-color="#060f28"/>
+              </linearGradient>
+              <linearGradient id="panelShine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.25)"/>
+                <stop offset="40%" stop-color="rgba(255,255,255,0.05)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </linearGradient>
+              <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8d5a3a"/>
+                <stop offset="100%" stop-color="#5a3821"/>
+              </linearGradient>
+              <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3aa8d8"/>
+                <stop offset="100%" stop-color="#1a6b9a"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Horizon et mer -->
+            <rect x="0" y="220" width="400" height="50" fill="url(#seaGrad)"/>
+            <!-- Reflets mer -->
+            <g opacity="0.4" stroke="#fff" stroke-width="1" stroke-linecap="round">
+              <line x1="40" y1="235" x2="70" y2="235"/>
+              <line x1="120" y1="245" x2="160" y2="245"/>
+              <line x1="210" y1="240" x2="240" y2="240"/>
+              <line x1="290" y1="250" x2="330" y2="250"/>
+              <line x1="60" y1="258" x2="90" y2="258"/>
+              <line x1="180" y1="260" x2="220" y2="260"/>
+            </g>
+
+            <!-- Île / volcan Karthala au loin -->
+            <path d="M 0 225 Q 80 200 140 215 Q 190 200 240 220 Q 290 208 340 222 Q 370 218 400 225 L 400 230 L 0 230 Z" fill="#1B3A2F" opacity="0.7"/>
+            <!-- Silhouette Karthala plus proche -->
+            <path d="M 0 225 L 50 220 L 110 200 L 170 212 L 220 208 L 280 220 L 400 218 L 400 230 L 0 230 Z" fill="#0a2018" opacity="0.6"/>
+
+            <!-- Palmier à gauche -->
+            <g transform="translate(30, 150)">
+              <rect x="-2" y="0" width="4" height="120" fill="#3d2817" rx="1"/>
+              <path d="M 0 5 Q -30 -15 -45 -5 Q -25 0 0 10 Z" fill="#2F6B3E"/>
+              <path d="M 0 5 Q 30 -15 45 -5 Q 25 0 0 10 Z" fill="#2F6B3E"/>
+              <path d="M 0 0 Q -20 -25 -35 -25 Q -15 -10 0 5 Z" fill="#3E7F3A"/>
+              <path d="M 0 0 Q 20 -25 35 -25 Q 15 -10 0 5 Z" fill="#3E7F3A"/>
+              <path d="M 0 -3 Q -5 -30 5 -35 Q 3 -15 0 0 Z" fill="#2F6B3E"/>
+            </g>
+
+            <!-- Toit en perspective -->
+            <path d="M 20 340 L 380 310 L 380 500 L 20 500 Z" fill="url(#roofGrad)"/>
+            <!-- Tuiles -->
+            <g stroke="#3d2817" stroke-width="0.8" opacity="0.4" fill="none">
+              <line x1="20" y1="370" x2="380" y2="340"/>
+              <line x1="20" y1="400" x2="380" y2="370"/>
+              <line x1="20" y1="430" x2="380" y2="400"/>
+              <line x1="20" y1="460" x2="380" y2="430"/>
+            </g>
+
+            <!-- PANNEAU SOLAIRE en perspective -->
+            <g>
+              <!-- Cadre du panneau -->
+              <path d="M 50 330 L 355 303 L 360 355 L 52 385 Z" fill="#cacaca" stroke="#888" stroke-width="1"/>
+              <!-- Surface du panneau -->
+              <path d="M 56 335 L 350 308 L 354 350 L 58 378 Z" fill="url(#panelGrad)"/>
+
+              <!-- Grille cellules - lignes horizontales -->
+              <g stroke="rgba(100,150,220,0.35)" stroke-width="0.8" fill="none">
+                <path d="M 57 347 L 352 320"/>
+                <path d="M 57 359 L 353 332"/>
+                <path d="M 57 371 L 354 344"/>
+              </g>
+              <!-- Grille cellules - lignes verticales (en perspective) -->
+              <g stroke="rgba(100,150,220,0.35)" stroke-width="0.8" fill="none">
+                <path d="M 105 332 L 108 374"/>
+                <path d="M 155 328 L 159 369"/>
+                <path d="M 205 323 L 210 364"/>
+                <path d="M 255 319 L 261 359"/>
+                <path d="M 305 314 L 311 354"/>
+              </g>
+
+              <!-- Reflet brillant du soleil sur le panneau -->
+              <path d="M 56 335 L 350 308 L 354 350 L 58 378 Z" fill="url(#panelShine)" opacity="0.6"/>
+              <ellipse cx="280" cy="325" rx="40" ry="10" fill="rgba(245, 197, 24, 0.4)" opacity="0.7"/>
+            </g>
+
+            <!-- Deuxième rangée de panneaux derrière -->
+            <g opacity="0.85">
+              <path d="M 60 290 L 345 268 L 348 302 L 62 325 Z" fill="#b0b0b0" stroke="#777" stroke-width="0.8"/>
+              <path d="M 64 294 L 342 272 L 345 298 L 66 321 Z" fill="url(#panelGrad)"/>
+              <g stroke="rgba(100,150,220,0.3)" stroke-width="0.6" fill="none">
+                <path d="M 65 302 L 344 281"/>
+                <path d="M 65 310 L 345 290"/>
+                <path d="M 130 294 L 132 322"/>
+                <path d="M 200 288 L 203 316"/>
+                <path d="M 270 283 L 274 310"/>
+              </g>
+            </g>
+          </svg>
+
+          <div class="hero-badge-top">
+            <strong>100%</strong>
+            <span>Solaire</span>
+          </div>
+        </div>
+
+        <div class="hero-badge">
+          <div class="hero-badge-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </div>
+          <div class="hero-badge-text">
+            <strong>Autonomie totale</strong>
+            <span>Même sans SONELEC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MARQUEE RÉFÉRENCES ============ -->
+<div class="marquee">
+  <div class="marquee-label">Ils nous ont fait confiance</div>
+  <div class="marquee-track">
+    <div class="marquee-item">Assemblée Nationale</div>
+    <div class="marquee-item">Douane Nationale</div>
+    <div class="marquee-item">ANRTIC Comores</div>
+    <div class="marquee-item">YAS Comores</div>
+    <div class="marquee-item">Telma</div>
+    <div class="marquee-item">Hôpitaux & Pharmacies</div>
+    <!-- clone pour boucle infinie -->
+    <div class="marquee-item">Assemblée Nationale</div>
+    <div class="marquee-item">Douane Nationale</div>
+    <div class="marquee-item">ANRTIC Comores</div>
+    <div class="marquee-item">YAS Comores</div>
+    <div class="marquee-item">Telma</div>
+    <div class="marquee-item">Hôpitaux & Pharmacies</div>
+  </div>
+</div>
+
+<!-- ============ HISTOIRE ============ -->
+<section class="histoire" id="histoire">
+  <div class="container">
+    <div class="histoire-grid">
+      <div class="reveal histoire-visual">
+        <div class="histoire-photo-wrap">
+          <img src="img/installation-equipe.webp" alt="Équipe KARTHALA ENERGY en installation" class="histoire-photo" loading="lazy" />
+          <div class="histoire-num-badge">
+            <div class="histoire-num">13<sup>ans</sup></div>
+            <span class="histoire-num-label">D'expertise énergétique<br/>aux Comores</span>
+          </div>
+        </div>
+      </div>
+      <div class="histoire-text reveal">
+        <span class="section-eyebrow">Notre histoire</span>
+        <h2 class="section-title" style="margin-bottom: 28px; font-size: clamp(28px, 3.5vw, 42px);">
+          De <em>Kamar Solaire</em> à KARTHALA ENERGY, la référence comorienne du photovoltaïque.
+        </h2>
+        <p>
+          Fondée en <strong>2012</strong>, KARTHALA ENERGY est devenue au fil des années
+          l'acteur de référence comorien en installations solaires et solutions
+          d'énergie renouvelable.
+        </p>
+        <p>
+          Nous accompagnons <strong>institutions publiques, entreprises et particuliers</strong>
+          vers une transition énergétique durable et économique — adaptée aux réalités
+          du climat tropical et à la géographie insulaire de l'archipel.
+        </p>
+      </div>
+    </div>
+
+    <div class="piliers reveal">
+      <div class="pilier">
+        <div class="pilier-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 5-3.5 7.5-8.5 9-5-1.5-8.5-4-8.5-9V5l8.5-3 8.5 3v7z"/></svg></div>
+        <h4>Qualité</h4>
+        <p>Équipements certifiés et installations durables, conçues pour résister au climat tropical.</p>
+      </div>
+      <div class="pilier">
+        <div class="pilier-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <h4>Fiabilité</h4>
+        <p>Service client réactif, suivi personnalisé et équipe disponible sur place.</p>
+      </div>
+      <div class="pilier">
+        <div class="pilier-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h4>Innovation</h4>
+        <p>Technologies de pointe, batteries lithium et onduleurs adaptés à l'usage comorien.</p>
+      </div>
+      <div class="pilier">
+        <div class="pilier-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h4>Disponibilité</h4>
+        <p>Matériel en stock sur place — installation démarrée sous 5 jours après commande.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANDEAU KARTHALA ============ -->
+<div class="photo-banner">
+  <img src="img/karthala-vue.webp" alt="Installation solaire avec vue sur le volcan Karthala" loading="lazy" />
+  <div class="photo-banner-overlay">
+    <blockquote>
+      <span class="quote-mark">“</span>
+      Nos installations captent l'énergie à l'ombre du Karthala —<br/>
+      la montagne qui a donné son nom à notre engagement.
+    </blockquote>
+  </div>
+</div>
+
+<!-- ============ PACKS ============ -->
+<section class="packs" id="packs">
+  <div class="container">
+    <div class="packs-header reveal">
+      <div>
+        <span class="section-eyebrow">Nos formules</span>
+        <h2 class="section-title">
+          5 formules solaires<br/><em>adaptées à vos besoins.</em>
+        </h2>
+      </div>
+      <p class="section-lead">
+        De l'éclairage basique au confort premium avec climatisation —
+        chaque pack est livré clé en main, installation professionnelle incluse.
+      </p>
+    </div>
+
+    <div class="packs-grid reveal">
+
+      <!-- Pack 1 -->
+      <div class="pack">
+        <span class="pack-num">Formule 01</span>
+        <h3>Basique</h3>
+        <p class="pack-tagline">Idéal juste pour la lumière</p>
+        <div class="pack-price"><span class="pack-currency">€</span>1 800</div>
+        <ul class="pack-list">
+          <li>Éclairage LED complet + TV</li>
+          <li>Installation professionnelle incluse</li>
+        </ul>
+        <div class="pack-specs">
+          <div><span>Puissance</span><strong>1 000 Wc</strong></div>
+          <div><span>Batterie Lithium</span><strong>2,5 kWh</strong></div>
+          <div><span>Convertisseur</span><strong>500 W</strong></div>
+          <div><span>Garantie</span><strong>12 mois</strong></div>
+        </div>
+        <a href="#devis" class="pack-cta">Choisir cette formule <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- Pack 2 -->
+      <div class="pack">
+        <span class="pack-num">Formule 02</span>
+        <h3>Standard</h3>
+        <p class="pack-tagline">Relais en cas de coupure SONELEC</p>
+        <div class="pack-price"><span class="pack-currency">€</span>3 800</div>
+        <ul class="pack-list">
+          <li>Éclairage LED + TV + appareils médias</li>
+          <li>Frigidaire <em>ou</em> congélateur basse conso</li>
+          <li>Bascule auto en cas de coupure</li>
+        </ul>
+        <div class="pack-specs">
+          <div><span>Puissance</span><strong>2 000 Wc</strong></div>
+          <div><span>Batterie Lithium</span><strong>5 kWh</strong></div>
+          <div><span>Convertisseur</span><strong>1 600 W</strong></div>
+          <div><span>Garantie</span><strong>12 mois</strong></div>
+        </div>
+        <a href="#devis" class="pack-cta">Choisir cette formule <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- Pack 3 -->
+      <div class="pack pack-highlight">
+        <span class="pack-badge">Populaire</span>
+        <span class="pack-num">Formule 03</span>
+        <h3>Standard Plus</h3>
+        <p class="pack-tagline">Marche tout le temps avec ou sans SONELEC</p>
+        <div class="pack-price"><span class="pack-currency">€</span>4 800</div>
+        <ul class="pack-list">
+          <li>Éclairage LED complet + TV</li>
+          <li>Frigidaire basse consommation</li>
+          <li>Congélateur basse consommation</li>
+          <li>Autonomie permanente</li>
+        </ul>
+        <div class="pack-specs">
+          <div><span>Puissance</span><strong>3 000 Wc</strong></div>
+          <div><span>Batterie Lithium</span><strong>10 kWh</strong></div>
+          <div><span>Convertisseur</span><strong>2 000 W</strong></div>
+          <div><span>Garantie</span><strong>12 mois</strong></div>
+        </div>
+        <a href="#devis" class="pack-cta">Choisir cette formule <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- Pack 4 -->
+      <div class="pack">
+        <span class="pack-num">Formule 04</span>
+        <h3>Confort</h3>
+        <p class="pack-tagline">Avec climatisation</p>
+        <div class="pack-price"><span class="pack-currency">€</span>5 800</div>
+        <ul class="pack-list">
+          <li>Éclairage + TV + appareils électroniques</li>
+          <li>1 congélateur + 1 frigidaire basse conso</li>
+          <li>1 climatiseur</li>
+        </ul>
+        <div class="pack-specs">
+          <div><span>Puissance</span><strong>4 000 Wc</strong></div>
+          <div><span>Batterie Lithium</span><strong>10 kWh</strong></div>
+          <div><span>Convertisseur</span><strong>6 kVA</strong></div>
+          <div><span>Garantie</span><strong>12 mois</strong></div>
+        </div>
+        <a href="#devis" class="pack-cta">Choisir cette formule <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- Pack 5 -->
+      <div class="pack">
+        <span class="pack-num">Formule 05</span>
+        <h3>Luxe</h3>
+        <p class="pack-tagline">Confort complet deux climatiseurs</p>
+        <div class="pack-price"><span class="pack-currency">€</span>7 900</div>
+        <ul class="pack-list">
+          <li>Éclairage + TV + appareils électroniques</li>
+          <li>1 congélateur + 1 frigo basse conso</li>
+          <li>2 climatiseurs</li>
+        </ul>
+        <div class="pack-specs">
+          <div><span>Puissance</span><strong>5 000 Wc</strong></div>
+          <div><span>Batterie Lithium</span><strong>15 kWh</strong></div>
+          <div><span>Convertisseur</span><strong>6 kVA</strong></div>
+          <div><span>Garantie</span><strong>12 mois</strong></div>
+        </div>
+        <a href="#devis" class="pack-cta">Choisir cette formule <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- Pack sur-mesure -->
+      <div class="pack" style="background: linear-gradient(135deg, var(--sand), var(--cream)); border-style: dashed;">
+        <span class="pack-num">Sur-mesure</span>
+        <h3>Projet professionnel</h3>
+        <p class="pack-tagline">Entreprises, administrations, ONG</p>
+        <div class="pack-price" style="font-size: 32px;">Sur devis</div>
+        <ul class="pack-list">
+          <li>Étude technique personnalisée</li>
+          <li>Dimensionnement selon consommation réelle</li>
+          <li>Maintenance et contrat de service</li>
+          <li>Accompagnement administratif</li>
+        </ul>
+        <div class="pack-specs">
+          <div><span>Puissance</span><strong>Illimitée</strong></div>
+          <div><span>Site</span><strong>Analysé</strong></div>
+          <div><span>Devis</span><strong>Gratuit</strong></div>
+          <div><span>Délai</span><strong>À définir</strong></div>
+        </div>
+        <a href="#devis" class="pack-cta">Demander un devis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ RÉFÉRENCES ============ -->
+<section class="refs" id="references">
+  <div class="container">
+    <div class="reveal" style="margin-bottom: 60px;">
+      <span class="section-eyebrow">Nos références</span>
+      <h2 class="section-title">
+        Les grandes institutions comoriennes<br/><em>nous font confiance.</em>
+      </h2>
+      <p class="section-lead">
+        De l'Assemblée Nationale aux pharmacies de quartier — chaque projet
+        est une preuve de notre expertise et de notre fiabilité.
+      </p>
+    </div>
+
+    <div class="refs-grid reveal">
+      <div class="ref ref-with-logo">
+        <div class="ref-logo-wrap">
+          <img src="img/ref-assemblee.webp" alt="Assemblée Nationale des Comores" loading="lazy" />
+        </div>
+        <div>
+          <h4>Assemblée Nationale</h4>
+          <p>Installation photovoltaïque pour l'autonomie énergétique du pouvoir législatif.</p>
+        </div>
+      </div>
+      <div class="ref ref-with-logo">
+        <div class="ref-logo-wrap">
+          <img src="img/ref-douane.webp" alt="Douane Nationale des Comores" loading="lazy" />
+        </div>
+        <div>
+          <h4>Douane Nationale</h4>
+          <p>Optimisation énergétique et réduction des coûts pour les services douaniers.</p>
+        </div>
+      </div>
+      <div class="ref ref-with-logo">
+        <div class="ref-logo-wrap">
+          <img src="img/ref-anrtic.webp" alt="ANRTIC Comores" loading="lazy" />
+        </div>
+        <div>
+          <h4>ANRTIC Comores</h4>
+          <p>Projet solaire sécurisé aux standards internationaux pour la régulation TIC.</p>
+        </div>
+      </div>
+      <div class="ref ref-with-logo">
+        <div class="ref-logo-wrap">
+          <img src="img/ref-yas.webp" alt="YAS Comores" loading="lazy" />
+        </div>
+        <div>
+          <h4>YAS <span style="opacity:0.6; font-size:0.75em;">(ex-Telma)</span></h4>
+          <p>Partenariat avec un opérateur télécom majeur de l'archipel.</p>
+        </div>
+      </div>
+      <div class="ref">
+        <svg class="ref-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v4M16 2v4M3 10h18M5 6h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM12 14v4M10 16h4"/></svg>
+        <div>
+          <h4>Hôpitaux</h4>
+          <p>Continuité électrique critique pour les établissements de santé.</p>
+        </div>
+      </div>
+      <div class="ref">
+        <svg class="ref-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+        <div>
+          <h4>Pharmacies</h4>
+          <p>Chaîne du froid garantie pour les médicaments sensibles.</p>
+        </div>
+      </div>
+      <div class="ref">
+        <svg class="ref-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <div>
+          <h4>Particuliers</h4>
+          <p>Des centaines de foyers comoriens équipés depuis 2012.</p>
+        </div>
+      </div>
+      <div class="ref">
+        <svg class="ref-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+        <div>
+          <h4>Supermarchés</h4>
+          <p>Éclairage et réfrigération commerciale autonome.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINANCEMENT ============ -->
+<section id="financement">
+  <div class="container">
+    <div class="finance-grid">
+      <div class="reveal">
+        <span class="section-eyebrow">Financement flexible</span>
+        <h2 class="section-title">
+          Votre projet solaire,<br/><em>à votre rythme.</em>
+        </h2>
+        <p class="section-lead" style="margin-bottom: 20px;">
+          Trois façons de financer votre installation,
+          pensées pour s'adapter à chaque situation.
+        </p>
+
+        <div class="finance-options">
+          <div class="finance-option">
+            <span class="finance-num">01</span>
+            <div class="finance-text">
+              <h4>Paiement immédiat</h4>
+              <p>Comptant, virement ou cash. Remises négociables selon le volume et conditions préférentielles pour les installations importantes.</p>
+            </div>
+            <span class="finance-tag">Remise</span>
+          </div>
+          <div class="finance-option">
+            <span class="finance-num">02</span>
+            <div class="finance-text">
+              <h4>Paiement échelonné</h4>
+              <p>Facilités personnalisées adaptées à votre trésorerie, avec échéanciers flexibles discutés en direct avec notre direction financière.</p>
+            </div>
+            <span class="finance-tag">Flexible</span>
+          </div>
+          <div class="finance-option">
+            <span class="finance-num">03</span>
+            <div class="finance-text">
+              <h4>Financement bancaire</h4>
+              <p>Partenariats en cours avec des institutions financières locales pour des crédits énergie à conditions avantageuses.</p>
+            </div>
+            <span class="finance-tag coming">Bientôt</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="finance-card reveal">
+        <div class="finance-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4z"/></svg>
+        </div>
+        <h3>Parrainez un proche,<br/>gagnez une remise</h3>
+        <p>Nouveau programme : recommandez KARTHALA ENERGY à un ami, une famille ou un collègue et bénéficiez d'une réduction sur votre propre devis dès la signature de son contrat.</p>
+        <a href="#devis" class="finance-card-cta">
+          Démarrer mon parrainage
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEVIS ============ -->
+<section class="devis" id="devis">
+  <div class="container">
+    <div class="devis-grid">
+      <div class="devis-intro reveal">
+        <span class="section-eyebrow">Devis gratuit</span>
+        <h2 class="section-title">
+          Dites-nous ce que vous voulez alimenter —<br/>
+          <em>on s'occupe du reste.</em>
+        </h2>
+        <p class="section-lead" style="margin-bottom: 0;">
+          Remplissez ce court formulaire pour que nos experts dimensionnent
+          précisément votre installation. Réponse sous 48h, sans engagement.
+        </p>
+
+        <div class="devis-why">
+          <div class="devis-why-item">
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div>
+              <h5>Étude gratuite et sans engagement</h5>
+              <p>Nos experts évaluent vos besoins sans aucun frais.</p>
+            </div>
+          </div>
+          <div class="devis-why-item">
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div>
+              <h5>Réponse sous 48 heures</h5>
+              <p>Devis détaillé envoyé par email ou WhatsApp.</p>
+            </div>
+          </div>
+          <div class="devis-why-item">
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div>
+              <h5>Installation démarrée en 5 jours</h5>
+              <p>Matériel disponible sur place, équipe locale.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form-card reveal" id="quoteForm">
+        <span class="form-step">Étape unique — 2 minutes</span>
+        <h3>Votre demande de devis</h3>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="name">Nom complet</label>
+            <input type="text" id="name" required placeholder="Votre nom" />
+          </div>
+          <div class="form-field">
+            <label for="phone">Téléphone</label>
+            <input type="tel" id="phone" required placeholder="+269 ..." />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="contact@exemple.com" />
+          </div>
+          <div class="form-field">
+            <label for="type">Type de projet</label>
+            <select id="type" required>
+              <option value="">Choisir…</option>
+              <option>Particulier / maison</option>
+              <option>Entreprise</option>
+              <option>Institution publique / ONG</option>
+              <option>Commerce / pharmacie</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="location">Lieu d'installation</label>
+            <input type="text" id="location" placeholder="Ville, île" />
+          </div>
+          <div class="form-field">
+            <label for="pack">Formule intéressante</label>
+            <select id="pack">
+              <option value="">Sans préférence</option>
+              <option>Basique — 1 800€</option>
+              <option>Standard — 3 800€</option>
+              <option>Standard Plus — 4 800€</option>
+              <option>Confort — 5 800€</option>
+              <option>Luxe — 7 900€</option>
+              <option>Sur-mesure professionnel</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-appliances">
+          <label>Appareils à alimenter — cliquez pour sélectionner et ajouter</label>
+          <div class="appliance-grid" id="applianceGrid">
+            <!-- Générés par JS -->
+          </div>
+        </div>
+
+        <div class="form-field" style="margin-bottom: 20px;">
+          <label for="comment">Commentaire</label>
+          <textarea id="comment" rows="3" placeholder="Détails, contraintes, délais…"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-submit">
+          Envoyer ma demande
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <p class="form-note">En soumettant, vous acceptez d'être contacté par un conseiller KARTHALA ENERGY.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="cta-final">
+  <div class="container">
+    <div class="cta-box reveal">
+      <h2>Prêt à passer au <em>soleil</em> ?</h2>
+      <p>Rejoignez les centaines de foyers et institutions comoriennes qui ont choisi l'indépendance énergétique avec KARTHALA ENERGY.</p>
+      <a href="#devis" class="btn">
+        Obtenir mon devis gratuit
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Karthala Energy" />
+        <p>Votre expert en énergie solaire et renouvelable aux Comores. Études, installations et maintenance photovoltaïque depuis 2012.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="#histoire">Notre histoire</a></li>
+          <li><a href="#packs">Nos formules</a></li>
+          <li><a href="#references">Références</a></li>
+          <li><a href="#financement">Financement</a></li>
+          <li><a href="#devis">Devis gratuit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Direction</h5>
+        <ul>
+          <li>Walad Said CHOUDJAY-KIFIA<br/><span style="color: rgba(250,246,238,0.4); font-size: 12px;">Directeur Commercial</span></li>
+          <li>Mohamed SOILIHI<br/><span style="color: rgba(250,246,238,0.4); font-size: 12px;">Directeur Technique</span></li>
+          <li>Omar CHOUDJAY<br/><span style="color: rgba(250,246,238,0.4); font-size: 12px;">Directeur Financier</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>OASIS, Moroni<br/>Grande Comore</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+269 325 03 04<br/>+33 7 54 87 37 44</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
+          <span>contact@karthala-energy.com</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 KARTHALA ENERGY — Tous droits réservés.</div>
+      <div>Fièrement comorien <span class="flag" aria-hidden="true"><span></span><span></span><span></span><span></span></span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/269325 03 04?text=Bonjour%20KARTHALA%20ENERGY,%20je%20souhaite%20un%20devis" class="whatsapp-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // ============ Nav scroll effect ============
+  const nav = document.getElementById('nav');
+  const toggleNav = () => {
+    if (window.scrollY > 20) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', toggleNav, { passive: true });
+  toggleNav();
+
+  // ============ Burger menu ============
+  document.getElementById('burger').addEventListener('click', () => {
+    nav.classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => nav.classList.remove('open'));
+  });
+
+  // ============ Reveal on scroll ============
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ============ Appliance counter ============
+  const appliances = [
+    { name: 'Ampoules',       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>' },
+    { name: 'TV',             icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>' },
+    { name: 'Frigidaire',     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="5" y1="10" x2="19" y2="10"/><line x1="8" y1="6" x2="8" y2="8"/><line x1="8" y1="14" x2="8" y2="17"/></svg>' },
+    { name: 'Congélateur',    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>' },
+    { name: 'Micro-ondes',    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="5" y="7" width="10" height="10"/><line x1="18" y1="9" x2="18" y2="15"/></svg>' },
+    { name: 'Machine à laver',icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="2" width="18" height="20" rx="2"/><circle cx="12" cy="14" r="5"/><circle cx="7" cy="6" r="1"/><circle cx="12" cy="6" r="1"/></svg>' },
+    { name: 'Fer à repasser', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15c0-3 2-9 9-9s5 3 9 0M4 19h16"/></svg>' },
+    { name: 'Climatiseur',    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="9" rx="2"/><line x1="6" y1="9" x2="18" y2="9"/><path d="M8 14v3M12 14v3M16 14v3"/></svg>' },
+    { name: 'Four',           icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="8" x2="21" y2="8"/><circle cx="8" cy="5.5" r="0.5" fill="currentColor"/><circle cx="12" cy="5.5" r="0.5" fill="currentColor"/><circle cx="16" cy="5.5" r="0.5" fill="currentColor"/></svg>' },
+    { name: 'Mixeur',         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l-2 6H8z"/><path d="M8 9v7a4 4 0 0 0 8 0V9"/><path d="M12 2v3"/></svg>' },
+    { name: 'Ordinateur',     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>' },
+    { name: 'Autre',          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>' }
+  ];
+
+  const grid = document.getElementById('applianceGrid');
+  const state = {};
+
+  appliances.forEach(a => {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'appliance';
+    el.dataset.name = a.name;
+    el.innerHTML = `${a.icon}<span>${a.name}</span><span class="count">0</span>`;
+    el.addEventListener('click', (e) => {
+      // clic = activer si pas actif, sinon incrémenter jusqu'à 5 puis désactiver
+      if (!el.classList.contains('active')) {
+        el.classList.add('active');
+        state[a.name] = 1;
+      } else {
+        state[a.name] = (state[a.name] || 0) + 1;
+        if (state[a.name] > 5) {
+          el.classList.remove('active');
+          state[a.name] = 0;
+        }
+      }
+      el.querySelector('.count').textContent = state[a.name] || 0;
+    });
+    grid.appendChild(el);
+  });
+
+  // ============ Form submit ============
+  document.getElementById('quoteForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    // Construction du message WhatsApp (KARTHALA est aux Comores, WhatsApp est le canal roi)
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const email = document.getElementById('email').value;
+    const type = document.getElementById('type').value;
+    const location = document.getElementById('location').value;
+    const pack = document.getElementById('pack').value;
+    const comment = document.getElementById('comment').value;
+
+    let app = Object.entries(state)
+      .filter(([_, v]) => v > 0)
+      .map(([k, v]) => `${k}: ${v}`)
+      .join(', ');
+
+    let msg = `*Demande de devis - KARTHALA ENERGY*%0A%0A`;
+    msg += `*Nom:* ${name}%0A`;
+    msg += `*Téléphone:* ${phone}%0A`;
+    if (email)    msg += `*Email:* ${email}%0A`;
+    if (type)     msg += `*Type:* ${type}%0A`;
+    if (location) msg += `*Lieu:* ${location}%0A`;
+    if (pack)     msg += `*Formule:* ${pack}%0A`;
+    if (app)      msg += `*Appareils:* ${app}%0A`;
+    if (comment)  msg += `*Commentaire:* ${comment}%0A`;
+
+    // Remplacer par le vrai numéro WhatsApp de Karthala Energy (sans espaces, avec indicatif)
+    const whatsappNumber = '2693250304';
+    window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, '_blank');
+  });
+</script>
+
+</body>
+</html>
